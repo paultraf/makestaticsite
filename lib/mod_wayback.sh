@@ -970,6 +970,23 @@ wayback_output_clean() {
     done
   fi
 
+  if [ "$wayback_comments_showtimestamp" = "yes" ] && [ "$num_webpages_clean" != "0" ]; then
+    # Insert Wayback Machine retrieval timestamp for web pages
+    echolog "Insert Wayback Machine retrieval timestamps ... " "1"
+    for opt in "${webpages_clean[@]}"; do
+      if [ -f "$opt" ]; then
+        timestamp_line=$(grep -m 1 "FILE ARCHIVED ON " "$opt" | tr -d "\n")
+#        wayback_comments_timestamp_code="$timestamp_line"
+timestamp_line=${timestamp_line%AND*}
+
+        sed_subs=('s|\('"$wayback_timestamp_insert_after"'\)|'"\1$wayback_comments_timestamp_div$timestamp_line</div>"'|' "$opt") 
+        sed "${sed_options[@]}" "${sed_subs[@]}"
+      else
+        echolog "$msg_warning: File $opt not found, so not running sed on it." "1"
+      fi
+    done
+  fi
+
   if [ "$wayback_comments_clean" = "yes" ] && [ "$num_webpages_clean" != "0" ]; then
     # Delete HTML comments inserted by Wayback Machine
     # As per JavaScript processing, use awk rather than sed to deal with blocks containing newlines.
