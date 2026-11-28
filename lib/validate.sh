@@ -55,7 +55,7 @@ cmd_check() {
   cmd=($1)
   echolog "Checking command: $1" "$2"
   if ! command -v "$cmd" 1> /dev/null; then
-    echolog "There doesn't appear to be a valid command at $1"
+    echolog "$msg_warning: There doesn't appear to be a valid command at $1"
     return 1
   fi
 }
