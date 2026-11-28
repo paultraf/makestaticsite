@@ -22,8 +22,8 @@
 ################################################
 # MakeStaticSite info
 ################################################
-version=0.31.13-beta1
-version_date='22 November 2026'
+version=0.31.13
+version_date='28 November 2026'
 version_header="MakeStaticSite version $version, released on $version_date."
 mss_license="GNU Affero General Public License version 3"
 mss_site="https://makestaticsite.sh"
@@ -327,9 +327,9 @@ wayback_folders_clean=yes       # Delete supporting directories created by the W
 wayback_folders=_static         # Comma-separated list of Wayback Machine directory names that may appear in the mirror
 wayback_comments_clean=yes      # Delete HTML comments inserted by Wayback Machine (y/n)?
 wayback_comments_re='[^</]*JAVASCRIPT APPENDED BY WAYBACK MACHINE.*load_resource.*' # Comments appended by the Wayback Machine (regular expression)
-wayback_comments_showtimestamp=no
+wayback_comments_showtimestamp=no # Embed the Wayback timestamps on each output page (y/n)?
 wayback_timestamp_prefix="FILE ARCHIVED ON " # string that prefixes the timestamp 
-wayback_timestamp_suffix=" AND" # string that prefixes the timestamp 
+wayback_timestamp_suffix=" AND" # string that postfixes the timestamp 
 wayback_timestamp_insert_after="$body_tag_re" # Where to insert the Wayback timestamp on a web page.
 wayback_comments_timestamp_div="<div id=\"overlay\" style=\"color:white; font-size:12px; text-align:left; padding-left:5px; position: fixed; top: 0; left: 0; width: 300px; height: 20px; background-color: rgba(0, 0, 0, 0.5); z-index: 1000\">"
 wayback_prefixes_remove=no      # Restore original URL links in web pages, removing Wayback prefixes (y/n)?

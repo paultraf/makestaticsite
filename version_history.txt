@@ -19,6 +19,31 @@
 ##########################################################################
 
 
+0.31.13 (released on 2026-11-28)
+     * Re-instated BSD support, added embed Wayback timestamps option. *
+      [lib/constants.sh]
+       Added constant body_tag_re to store a regular expression for HTML 
+       <body> tag; explanation of extra_assets_mode with respect to the 
+       main trunk - updated pagefind_insert_after_re accordingly. 
+       Added constants to support Wayback Machine timestamps: 
+       wayback_comments_showtimestamp, wayback_timestamp_prefix, 
+       wayback_timestamp_suffix, wayback_timestamp_insert_after and 
+       wayback_comments_timestamp_div. 
+      [lib/mod_wayback.sh]
+       wayback_output_clean(): Added code to insert a timestamp when 
+       wayback_comments_showtimestamp set to 'yes'. 
+      [lib/validate.sh]
+       cmd_check(): Inserted msg_warning when command not found. 
+      [setup.sh]
+       Added call to whichos() to (re-)enable support for BSD platforms. 
+      [makestaticsite.sh]
+       initialise_variables(): For extra_assets_mode=off, added link 
+       conversions for absolute URLs from other domains using given directory 
+       layout.  
+       process_assets(): Added HTML tag check for non-processing of XML files.
+       Added consistency checks on the values of mss_cut_dirs and 
+       extra_assets_mode, and the resulting output.
+
 0.31.12 (released on 2026-03-01)
      * Introduction of quotas and other Wayback-specific refinements. *
       [lib/constants.sh]

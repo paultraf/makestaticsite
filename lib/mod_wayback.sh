@@ -976,9 +976,7 @@ wayback_output_clean() {
     for opt in "${webpages_clean[@]}"; do
       if [ -f "$opt" ]; then
         timestamp_line=$(grep -m 1 "FILE ARCHIVED ON " "$opt" | tr -d "\n")
-#        wayback_comments_timestamp_code="$timestamp_line"
-timestamp_line=${timestamp_line%AND*}
-
+        timestamp_line=${timestamp_line%AND*}
         sed_subs=('s|\('"$wayback_timestamp_insert_after"'\)|'"\1$wayback_comments_timestamp_div$timestamp_line</div>"'|' "$opt") 
         sed "${sed_options[@]}" "${sed_subs[@]}"
       else
